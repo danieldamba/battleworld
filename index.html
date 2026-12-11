@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Battleship - BattleWorld</title>
+  <link rel="stylesheet" href="src/styles/styles.css">
+  <script type="module" defer src="src/scripts/index.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <h1>BATTLEWORLD</h1>
+    <nav aria-label="Game controls">
+      <button id="new-game" type="button">New Game</button>
+      <button id="reset-game" type="button">Reset</button>
+    </nav>
+  </header>
+
+  <main>
+    <dialog id="game-choice">
+      <div class="dialog-content">
+        <p class="eyebrow">BATTLE MODE</p>
+        <h2>Choose a match</h2>
+
+        <fieldset class="mode-options">
+          <legend>Game type</legend>
+          <label>
+            <input type="radio" name="game-mode" value="ai" checked>
+            <span>
+              <strong>Player vs Computer</strong>
+              <small>Challenge the AI</small>
+            </span>
+          </label>
+          <label>
+            <input type="radio" name="game-mode" value="local">
+            <span>
+              <strong>Player vs Player</strong>
+              <small>Local hot-seat match</small>
+            </span>
+          </label>
+        </fieldset>
+
+        <div class="dialog-actions">
+          <button id="start-game" type="button" class="primary">Start Battle</button>
+          <button id="close-dialog" type="button">Cancel</button>
+        </div>
+      </div>
+    </dialog>
+
+    <section id="game-area" class="game-area" aria-live="polite">
+      <p id="game-status" class="status">Preparing the fleet...</p>
+      <button id="pass-turn" type="button" class="pass-turn" hidden>Pass to next player</button>
+
+      <div class="boards">
+        <section class="board-section">
+          <h2 id="player-board-title">Your Fleet</h2>
+          <div id="player-board" class="board" aria-label="Player board"></div>
+        </section>
+
+        <section class="board-section">
+          <h2 id="computer-board-title">Enemy Waters</h2>
+          <div id="computer-board" class="board" aria-label="Enemy board"></div>
+        </section>
+      </div>
+
+      <div class="legend" aria-label="Board legend">
+        <span><i class="sample ship"></i> Your ship</span>
+        <span><i class="sample hit"></i> Hit</span>
+        <span><i class="sample miss"></i> Miss</span>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>
